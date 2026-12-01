@@ -131,10 +131,11 @@ extern int numb_moves;
 
 extern int phase;
 
-FILE *lrn_standard;
-FILE *lrn_zh;
-FILE *lrn_suicide;
-FILE *lrn_losers;
+/* Defined in sjeng.c. */
+extern FILE *lrn_standard;
+extern FILE *lrn_zh;
+extern FILE *lrn_suicide;
+extern FILE *lrn_losers;
 extern int bestmovenum;
 
 extern int ugly_ep_hack;
