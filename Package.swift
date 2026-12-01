@@ -12,7 +12,7 @@ let package = Package(
     products: [
         .executable(
             name: "sjeng",
-            targets: ["sjeng"]
+            targets: ["SjengCommand"]
         ),
         .library(
             name: "Chess",
@@ -24,8 +24,10 @@ let package = Package(
         // GDBM
     ],
     targets: [
+        // Not named "sjeng": SwiftPM renames a testable executable's entry point to
+        // "<target>_main", which would collide with the engine's own sjeng_main.
         .executableTarget(
-            name: "sjeng",
+            name: "SjengCommand",
             dependencies: [
                 "CSjeng"
             ]
