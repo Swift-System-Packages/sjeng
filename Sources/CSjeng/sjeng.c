@@ -31,7 +31,13 @@
 #include "protos.h"
 #include "extvars.h"
 #include "config.h"
+#if defined(__APPLE__)
 #include <machine/endian.h>
+#define SJENG_BIG_ENDIAN (__DARWIN_BYTE_ORDER == __DARWIN_BIG_ENDIAN)
+#else
+#include <endian.h>
+#define SJENG_BIG_ENDIAN (__BYTE_ORDER == __BIG_ENDIAN)
+#endif
 
 char divider[50] = "-------------------------------------------------";
 move_s dummy = {0,0,0,0,0};
@@ -109,12 +115,10 @@ FILE * learn_open(const char * name, const char * label)
 	char fname[30];
 	
 	sprintf(fname, "%s_%cE.lrn", label, 
-#if __DARWIN_BYTE_ORDER == __DARWIN_BIG_ENDIAN
+#if SJENG_BIG_ENDIAN
 			'B'
-#elif __DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN
-			'L'
 #else
-#error Unknown Byte Order
+			'L'
 #endif
 			);
 
