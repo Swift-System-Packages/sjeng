@@ -24,6 +24,13 @@
 #include "sjeng.h"
 #include "protos.h"
 #include "extvars.h"
+
+/* The positions of the current game, for book learning; sjeng.c resets bookidx. */
+uint32_t bookpos[400], booktomove[400], bookidx;
+
+#if __has_include(<ndbm.h>)
+/* The binary opening books are ndbm databases. ndbm is part of the C library on macOS but
+   missing from a plain Linux install; without it, see the stubs at the end of this file. */
 #include <ndbm.h>
 #include <sys/stat.h>
 #include <sys/fcntl.h>
@@ -53,7 +60,6 @@ typedef struct
 uint32_t kksize;
 unsigned char *keycache;
 
-uint32_t bookpos[400], booktomove[400], bookidx;
 
 int gamenum;
 
@@ -686,3 +692,26 @@ void book_learning(int result)
 
   return;
 };
+
+#else
+
+/* No ndbm, as on Linux without gdbm's compatibility layer: no binary opening book. The text
+   opening book (normal.opn) still works. These behave as if no binary book file exists. */
+
+void build_book(void)
+{
+  printf("Building a binary book needs ndbm, which this build lacks.\n");
+}
+
+move_s choose_binary_book_move(void)
+{
+  printf("No BinBook found.\n");
+  return dummy;
+}
+
+void book_learning(int result)
+{
+  (void)result;
+}
+
+#endif
