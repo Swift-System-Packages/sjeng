@@ -1,0 +1,4 @@
+module CSjeng {
+    header "sjeng.h"
+    export *
+}
