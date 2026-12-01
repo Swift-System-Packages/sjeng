@@ -1,4 +1,4 @@
-// swift-tools-version:5.1
+// swift-tools-version:5.9
 import PackageDescription
 
 #if os(Linux)
@@ -24,7 +24,7 @@ let package = Package(
         // GDBM
     ],
     targets: [
-        .target(
+        .executableTarget(
             name: "sjeng",
             dependencies: [
                 "CSjeng"
@@ -38,6 +38,10 @@ let package = Package(
         ),
         .target(
             name: "CSjeng"
+        ),
+        // Runs the `sjeng` executable, which `swift test` builds, as a separate process.
+        .testTarget(
+            name: "sjengTests"
         )
     ],
     cLanguageStandard: .gnu89
