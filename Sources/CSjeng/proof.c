@@ -48,7 +48,7 @@ int32_t frees;
 int iters;
 int forwards;
 int maxply;
-int ply;
+/* ply is the search ply shared with the rest of the engine, defined in sjeng.c. */
 int pn_time;
 move_s pn_move;
 move_s pn_saver;
