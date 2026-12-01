@@ -39,7 +39,11 @@ let package = Package(
             ]
         ),
         .target(
-            name: "CSjeng"
+            name: "CSjeng",
+            linkerSettings: [
+                // floorf and friends live in libm, which Linux doesn't link by default.
+                .linkedLibrary("m", .when(platforms: [.linux]))
+            ]
         ),
         // Runs the `sjeng` executable, which `swift test` builds, as a separate process.
         .testTarget(
