@@ -32,4 +32,7 @@ target_link_libraries(CSjeng PUBLIC m)
 add_executable(sjeng ${PROJECT_SOURCE_DIR}/Sources/SjengCommand/main.swift)
 target_link_libraries(sjeng PRIVATE CSjeng)
 
-install(TARGETS sjeng RUNTIME DESTINATION bin)
+# Where the program installs, under the prefix: a chess app that builds sjeng
+# as part of itself puts it in its own bundle.
+set(SJENG_INSTALL_BINDIR "bin" CACHE STRING "Where sjeng installs, under the prefix")
+install(TARGETS sjeng RUNTIME DESTINATION ${SJENG_INSTALL_BINDIR})
